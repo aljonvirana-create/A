@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>A Christmas Surprise for You</title>
+  <meta name="description" content="A festive, interactive Christmas surprise card filled with falling flower petals, holiday music, hidden sweet messages, and warm wishes." />
+  <meta name="theme-color" content="#081512" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <!-- Open Graph metadata for lovely link previews when sharing -->
+  <meta property="og:title" content="A Christmas Surprise for You" />
+  <meta property="og:description" content="Tap the gift box to unwrap a little holiday magic, hidden notes, and warm Christmas wishes." />
+  <meta property="og:type" content="website" />
+
+  <!-- Elegant Editorial Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="state-wrapped">
+  <!-- Ambient Candlelight Halos -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="halo halo-top"></div>
+    <div class="halo halo-left"></div>
+    <div class="halo halo-right"></div>
+    <div class="halo halo-center" id="reveal-halo"></div>
+    <div class="vignette"></div>
+  </div>
+
+  <!-- Animated Falling Flower Petals & Gold Dust Canvas -->
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Wish Lanterns Layer -->
+  <div id="lantern-layer" class="lantern-layer" aria-hidden="true"></div>
+
+  <!-- Celebratory Particle Burst Canvas (above content for dazzling reveal) -->
+  <canvas id="burst-canvas" aria-hidden="true"></canvas>
+
+  <!-- Delicate Botanical Corner Accents -->
+  <div class="corner-botanical corner-tl" aria-hidden="true">
+    <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-8 10C32 14 70 30 98 58C124 84 140 122 144 162" stroke="#c8a25d" stroke-opacity="0.34" stroke-width="1.2"/>
+      <path d="M6 26C38 22 68 12 96 0" stroke="#7c9885" stroke-opacity="0.45" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M22 34C20 62 12 86 0 108" stroke="#7c9885" stroke-opacity="0.4" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M36 24C52 38 66 56 76 76" stroke="#c8a25d" stroke-opacity="0.28" stroke-width="1"/>
+      <ellipse cx="44" cy="18" rx="14" ry="5" transform="rotate(-24 44 18)" fill="#2d4c3e" fill-opacity="0.72" stroke="#7c9885" stroke-opacity="0.35"/>
+      <ellipse cx="70" cy="12" rx="12" ry="4.5" transform="rotate(-14 70 12)" fill="#244034" fill-opacity="0.7" stroke="#7c9885" stroke-opacity="0.3"/>
+      <ellipse cx="16" cy="52" rx="13" ry="5" transform="rotate(66 16 52)" fill="#2d4c3e" fill-opacity="0.68" stroke="#7c9885" stroke-opacity="0.3"/>
+      <ellipse cx="64" cy="48" rx="14" ry="4.5" transform="rotate(42 64 48)" fill="#355847" fill-opacity="0.6" stroke="#c8a25d" stroke-opacity="0.28"/>
+      <circle cx="30" cy="28" r="4.2" fill="#b83b4e"/>
+      <circle cx="38" cy="33" r="3.4" fill="#d15467"/>
+      <circle cx="25" cy="35" r="3.1" fill="#8f2636"/>
+      <circle cx="29" cy="27" r="1.2" fill="#f7c6cd" fill-opacity="0.8"/>
+      <circle cx="96" cy="56" r="2.2" fill="#e6c687" fill-opacity="0.85"/>
+    </svg>
+  </div>
+
+  <div class="corner-botanical corner-tr" aria-hidden="true">
+    <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-8 10C32 14 70 30 98 58C124 84 140 122 144 162" stroke="#c8a25d" stroke-opacity="0.34" stroke-width="1.2"/>
+      <path d="M6 26C38 22 68 12 96 0" stroke="#7c9885" stroke-opacity="0.45" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M22 34C20 62 12 86 0 108" stroke="#7c9885" stroke-opacity="0.4" stroke-width="1.4" stroke-linecap="round"/>
+      <ellipse cx="44" cy="18" rx="14" ry="5" transform="rotate(-24 44 18)" fill="#2d4c3e" fill-opacity="0.72" stroke="#7c9885" stroke-opacity="0.35"/>
+      <ellipse cx="70" cy="12" rx="12" ry="4.5" transform="rotate(-14 70 12)" fill="#244034" fill-opacity="0.7" stroke="#7c9885" stroke-opacity="0.3"/>
+      <ellipse cx="16" cy="52" rx="13" ry="5" transform="rotate(66 16 52)" fill="#2d4c3e" fill-opacity="0.68" stroke="#7c9885" stroke-opacity="0.3"/>
+      <circle cx="30" cy="28" r="4.2" fill="#b83b4e"/>
+      <circle cx="38" cy="33" r="3.4" fill="#d15467"/>
+      <circle cx="25" cy="35" r="3.1" fill="#8f2636"/>
+      <circle cx="96" cy="56" r="2.2" fill="#e6c687" fill-opacity="0.85"/>
+    </svg>
+  </div>
+
+  <!-- Secret Twinkling Star Easter Egg -->
+  <button
+    type="button"
+    id="secret-star"
+    class="secret-star"
+    aria-label="Secret wishing star"
+    title="Make a wish"
+  >
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 1.5l2.3 7.2L21.5 11l-7.2 2.3L12 20.5l-2.3-7.2L2.5 11l7.2-2.3L12 1.5z"/>
+    </svg>
+  </button>
+
+  <!-- Minimal Floating Header -->
+  <header class="top-bar">
+    <div class="brand-pill">
+      <span class="brand-star" aria-hidden="true">✦</span>
+      <span class="brand-text" id="season-label">Christmas 2026</span>
+    </div>
+
+    <div class="top-controls">
+      <button
+        type="button"
+        id="notes-progress-btn"
+        class="control-pill progress-pill"
+        aria-label="Jump to hidden sweet messages"
+        hidden
+      >
+        <span class="pill-icon" aria-hidden="true">✉</span>
+        <span id="notes-progress-text">0 / 5 Notes</span>
+      </button>
+
+      <div class="music-control-group" role="group" aria-label="Holiday music controls">
+        <button
+          type="button"
+          id="music-toggle"
+          class="control-pill music-pill"
+          aria-pressed="false"
+          aria-label="Play holiday music"
+        >
+          <span class="eq-bars" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span class="music-label" id="music-label">Play Music</span>
+        </button>
+        <button
+          type="button"
+          id="music-next"
+          class="control-pill icon-only-pill"
+          aria-label="Switch holiday melody"
+          title="Next holiday melody"
+          hidden
+        >
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="5 4 15 12 5 20 5 4" fill="currentColor" stroke="none"></polygon>
+            <line x1="19" y1="5" x2="19" y2="19"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ACT I: Gift Box Stage -->
+    <section id="gift-stage" class="gift-stage" aria-labelledby="stage-title">
+      <div class="stage-intro">
+        <p class="eyebrow" id="stage-eyebrow">For Someone Truly Special</p>
+        <h1 class="stage-title" id="stage-title">A Little Christmas Magic</h1>
+        <p class="stage-subtitle" id="stage-subtitle">Tap the gift box to unwrap your surprise</p>
+      </div>
+
+      <div class="gift-wrapper" id="gift-wrapper">
+        <div class="gift-glow-ring" aria-hidden="true"></div>
+        <div class="gift-burst-origin" id="gift-origin" aria-hidden="true"></div>
+        <div class="gift-pedestal" aria-hidden="true"></div>
+
+        <button
+          type="button"
+          id="gift-box"
+          class="gift-box"
+          aria-label="Open your Christmas gift box"
+        >
+          <!-- Interior Light Bloom -->
+          <span class="gift-inner-light" aria-hidden="true"></span>
+
+          <!-- Box Lid & Bow -->
+          <span class="gift-lid" aria-hidden="true">
+            <span class="lid-band"></span>
+            <span class="lid-sheen"></span>
+            <span class="gift-bow">
+              <span class="bow-tail bow-tail-left"></span>
+              <span class="bow-tail bow-tail-right"></span>
+              <span class="bow-loop bow-loop-left"></span>
+              <span class="bow-loop bow-loop-right"></span>
+              <span class="bow-loop bow-loop-back-left"></span>
+              <span class="bow-loop bow-loop-back-right"></span>
+              <span class="bow-knot"></span>
+            </span>
+          </span>
+
+          <!-- Box Body -->
+          <span class="gift-body" aria-hidden="true">
+            <span class="ribbon-vertical"></span>
+            <span class="ribbon-horizontal"></span>
+            <span class="body-sheen"></span>
+            <span class="gift-tag">
+              <span class="tag-string"></span>
+              <span class="tag-seal">Open Me</span>
+            </span>
+          </span>
+
+          <!-- Tiny floating sparkles around the gift -->
+          <span class="gift-spark spark-1" aria-hidden="true">✦</span>
+          <span class="gift-spark spark-2" aria-hidden="true">✧</span>
+          <span class="gift-spark spark-3" aria-hidden="true">✦</span>
+          <span class="gift-spark spark-4" aria-hidden="true">·</span>
+        </button>
+      </div>
+
+      <p class="stage-hint">
+        <span class="hint-dot" aria-hidden="true"></span>
+        <span>Turn sound on for the full music-box experience</span>
+      </p>
+    </section>
+
+    <!-- ACT II: Revealed Main Christmas Greeting -->
+    <section id="greeting-stage" class="greeting-stage" aria-labelledby="greeting-heading" hidden>
+      <div class="greeting-shell">
+        <article class="greeting-card">
+          <div class="card-border-inner" aria-hidden="true"></div>
+          <span class="card-filigree filigree-tl" aria-hidden="true">❦</span>
+          <span class="card-filigree filigree-tr" aria-hidden="true">❦</span>
+          <span class="card-filigree filigree-bl" aria-hidden="true">❦</span>
+          <span class="card-filigree filigree-br" aria-hidden="true">❦</span>
+
+          <div class="crest" aria-hidden="true">
+            <svg viewBox="0 0 120 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 24H44" stroke="url(#crestGold)" stroke-width="1" stroke-linecap="round"/>
+              <path d="M76 24H110" stroke="url(#crestGold)" stroke-width="1" stroke-linecap="round"/>
+              <path d="M60 6L63.5 19.5L77 24L63.5 28.5L60 42L56.5 28.5L43 24L56.5 19.5L60 6Z" fill="url(#crestGold)"/>
+              <circle cx="44" cy="24" r="2.2" fill="#e6c687"/>
+              <circle cx="76" cy="24" r="2.2" fill="#e6c687"/>
+              <circle cx="60" cy="24" r="2.6" fill="#fff7e6"/>
+              <defs>
+                <linearGradient id="crestGold" x1="10" y1="24" x2="110" y2="24" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#e6c687" stop-opacity="0.15"/>
+                  <stop offset="0.5" stop-color="#f7e3b5"/>
+                  <stop offset="1" stop-color="#e6c687" stop-opacity="0.15"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <p class="greeting-eyebrow" id="greeting-eyebrow">Season’s Warmest Wishes</p>
+          <h1 class="greeting-script" id="greeting-heading">Merry Christmas</h1>
+          <p class="greeting-salutation" id="greeting-salutation">Dear Tala,</p>
+
+          <div class="greeting-body" id="greeting-body">
+            <p>
+              Yoo Mimi, how are you? It has been a long time since we last hung out. When are we doing it again? Anyway, Merry Christmas. I do not have much to say since we barely hung out, but that is okay.
+            </p>
+            <p>
+              I know you have a lot of problems, but you can handle it. We can handle it. I am here whenever you cannot handle things or when you need a distraction. As for love life, we always fail too. Just let them go and do not chase them. With your looks, they should be chasing you. Aso yarn? eme WHAHAHAHAHA.
+            </p>
+            <p>
+              Also, thanks for the free food. I hope I can make it up to you. I always invite you, and you always say no. peyk friend kasi tssskk
+            </p>
+          </div>
+
+          <div class="greeting-signoff">
+            <p class="signoff-lead" id="signoff-lead">With warmth &amp; endless gratitude,</p>
+            <p class="signoff-name" id="signoff-name">Pinaka Pogi mo Kaibigan Aljon</p>
+          </div>
+
+          <div class="greeting-actions">
+            <button type="button" id="celebrate-btn" class="btn btn-gold">
+              <span aria-hidden="true">✦</span>
+              <span>Celebrate Again</span>
+            </button>
+            <a href="#messages-section" class="btn btn-outline">
+              <span>Hidden Messages</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <!-- ACT III: Hidden Sweet Messages -->
+      <section id="messages-section" class="messages-section" aria-labelledby="messages-title">
+        <div class="section-header">
+          <p class="section-eyebrow">Five Little Keepsakes</p>
+          <h2 class="section-title" id="messages-title">Hidden Sweet Messages</h2>
+          <p class="section-subtitle">
+            Each sealed ornament hides a small note just for you. Open them all to unlock a secret Christmas blessing.
+          </p>
+          <div class="progress-track-wrap" aria-live="polite">
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <span class="progress-caption" id="progress-caption">0 of 5 keepsakes opened</span>
+          </div>
+        </div>
+
+        <div class="keepsake-grid" id="keepsake-grid" role="list">
+          <!-- Populated dynamically from SURPRISE_CONFIG for clean customization -->
+        </div>
+
+        <!-- Secret Bonus Card (Unlocked after opening all 5 notes) -->
+        <div class="bonus-banner" id="bonus-banner" hidden>
+          <div class="bonus-glow" aria-hidden="true"></div>
+          <span class="bonus-badge">✦ Secret Blessing Unlocked</span>
+          <h3 class="bonus-title" id="bonus-title">One Last Whisper for the New Year</h3>
+          <p class="bonus-text" id="bonus-text"></p>
+          <button type="button" id="bonus-burst-btn" class="btn btn-gold btn-sm">
+            <span aria-hidden="true">✧</span>
+            <span>Shower More Petals</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ACT IV: Release a Christmas Wish Lantern -->
+      <section id="wish-section" class="wish-section" aria-labelledby="wish-title">
+        <div class="wish-card">
+          <p class="section-eyebrow">A Quiet Moment for Yourself</p>
+          <h2 class="section-title" id="wish-title">Release a Holiday Wish</h2>
+          <p class="section-subtitle">
+            Write down a hope or dream for the coming year and send it drifting upward into the winter sky.
+          </p>
+
+          <form id="wish-form" class="wish-form" novalidate>
+            <label for="wish-input" class="sr-only">Your Christmas wish</label>
+            <input
+              type="text"
+              id="wish-input"
+              class="wish-input"
+              maxlength="120"
+              placeholder="Write a wish for 2027..."
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn-gold">
+              <span aria-hidden="true">✦</span>
+              <span>Release Wish</span>
+            </button>
+          </form>
+
+          <p class="wish-feedback" id="wish-feedback" aria-live="polite"></p>
+          <div class="wish-chips" id="wish-chips" aria-label="Released wishes"></div>
+        </div>
+      </section>
+
+      <!-- Elegant Footer -->
+      <footer class="site-footer">
+        <div class="footer-actions">
+          <button type="button" id="rewrap-btn" class="footer-link">Rewrap the Gift</button>
+          <span class="footer-sep" aria-hidden="true">✦</span>
+          <button type="button" id="personalize-btn" class="footer-link">Personalize Link</button>
+        </div>
+        <p class="footer-credit">Made with warmth for Christmas &amp; ready for cozy winter nights.</p>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Sweet Message Modal -->
+  <div id="note-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="note-modal-title" hidden>
+    <div class="modal-panel note-modal-panel">
+      <button type="button" class="modal-close" id="note-modal-close" aria-label="Close message">
+        <span aria-hidden="true">×</span>
+      </button>
+      <div class="note-modal-icon" id="note-modal-icon" aria-hidden="true">✦</div>
+      <p class="note-modal-label" id="note-modal-label">Hidden Note</p>
+      <h3 class="note-modal-title" id="note-modal-title"></h3>
+      <div class="note-modal-divider" aria-hidden="true"></div>
+      <p class="note-modal-message" id="note-modal-message"></p>
+      <p class="note-modal-footer" id="note-modal-footer"></p>
+      <button type="button" class="btn btn-gold btn-sm" id="note-modal-done">Keep in Heart</button>
+    </div>
+  </div>
+
+  <!-- Personalize / Share Link Modal -->
+  <div id="personalize-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="personalize-title" hidden>
+    <div class="modal-panel personalize-panel">
+      <button type="button" class="modal-close" id="personalize-close" aria-label="Close personalize window">
+        <span aria-hidden="true">×</span>
+      </button>
+      <p class="note-modal-label">Make It Personal</p>
+      <h3 class="note-modal-title" id="personalize-title">Create a Custom Gift Link</h3>
+      <p class="personalize-desc">
+        Generate a personalized link for your friend—no coding needed. Their name will appear when they open the surprise.
+      </p>
+
+      <form id="personalize-form" class="personalize-form">
+        <div class="field-group">
+          <label for="input-to">Friend’s Name</label>
+          <input type="text" id="input-to" maxlength="40" placeholder="e.g., Maya" />
+        </div>
+        <div class="field-group">
+          <label for="input-from">Your Name</label>
+          <input type="text" id="input-from" maxlength="40" placeholder="e.g., Alex" />
+        </div>
+        <button type="submit" class="btn btn-gold">Generate &amp; Copy Link</button>
+      </form>
+
+      <div class="share-preview" id="share-preview" hidden>
+        <label for="share-url-output">Your Ready-to-Share Link</label>
+        <div class="share-url-row">
+          <input type="text" id="share-url-output" readonly />
+          <button type="button" id="copy-url-btn" class="btn btn-outline btn-sm">Copy</button>
+        </div>
+        <p class="copy-status" id="copy-status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
